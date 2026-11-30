@@ -50,6 +50,7 @@
 - [Лаб 12 — AI хэрэгслээр код бичих, Review хийх](docs/lab12.md)
 - [Лаб 13 — Prometheus, Grafana хяналтын самбар](docs/lab13.md)
 - [Лаб 14 — DORA тооцоолол, Sprint Retrospective](docs/lab14.md)
+- [Лаб 16 — Бие даалт 2 хамгаалалт, демо танилцуулга](docs/lab16.md)
 - [Definition of Done](docs/definition-of-done.md)
 - [Загвар — юзкейс ба ER диаграм](docs/design.md)
 - [Бүтээгдэхүүний Backlog (CSV)](backlog.csv)
