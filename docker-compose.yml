@@ -1,0 +1,37 @@
+# Процессын Лаб 13: апп, Prometheus, Grafana-г нэг дор ажиллуулна.
+#   docker-compose up -d      (эсвэл docker compose up -d)
+#   апп http://localhost:8080, Prometheus http://localhost:9090, Grafana http://localhost:3001
+name: suh                         # хавтасны нэр кирилл тул төслийн нэрийг заавал өгнө
+services:
+  app:
+    # image-ийг аппын хавтсанд Лаб 8-ын Dockerfile-аар бүтээнэ: docker build -t suh-app:1.2 .
+    image: suh-app:1.2            # 1.2 = /metrics нэмсэн хувилбар
+    ports:
+      - "8080:8000"
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - app
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"       # dashboard-ыг нэвтрэлгүй харах (зөвхөн уншина)
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "${GRAFANA_PORT:-3001}:3000"   # 3001 эзэлсэн бол: GRAFANA_PORT=3002 docker-compose up -d
+    depends_on:
+      - prometheus

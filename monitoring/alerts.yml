@@ -1,0 +1,13 @@
+# Нэг энгийн alert: секундэд 5-аас олон хүсэлт 30 секунд үргэлжилбэл дохиолно.
+# Жинхэнэ орчинд 200 айлтай хотхонд энэ нь хэвийн бус ачаалал (бот, давтан оролдлого) гэсэн үг.
+groups:
+  - name: suh
+    rules:
+      - alert: SuhHighRequestRate
+        expr: sum(rate(suh_http_requests_total[1m])) > 5
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Хүсэлт секундэд 5-аас их байна"
+          description: "Сүүлийн 1 минутын дундаж {{ $value | printf \"%.1f\" }} хүсэлт/с."
